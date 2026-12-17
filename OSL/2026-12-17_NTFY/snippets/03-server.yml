@@ -1,0 +1,23 @@
+# Save as etc/server.yml next to the compose file
+base-url: "https://ntfy.meera.example"   # the public URL of the server
+listen-http: ":80"
+
+# Remember messages so offline phones can catch up
+cache-file: "/var/cache/ntfy/cache.db"
+cache-duration: "12h"
+
+# Allow file attachments
+attachment-cache-dir: "/var/cache/ntfy/attachments"
+attachment-total-size-limit: "5G"
+attachment-file-size-limit: "15M"
+attachment-expiry-duration: "3h"
+
+# Lock the doors
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+
+# Behind a reverse proxy
+behind-proxy: true
+
+# Instant delivery on iOS: only a poll request goes to ntfy.sh, not the message
+upstream-base-url: "https://ntfy.sh"
