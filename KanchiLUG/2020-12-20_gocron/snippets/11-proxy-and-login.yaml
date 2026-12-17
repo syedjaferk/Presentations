@@ -1,0 +1,14 @@
+server:
+  trusted_proxies:
+    # Use your proxy's address as the container sees it.
+    # A default Docker network is usually inside 172.16.0.0/12.
+    - '10.0.0.0/8'
+auth:
+  oidc:
+    enabled: true
+    issuer_url: 'https://id.example.org'
+    client_id: 'gocron'
+    cookie_secure: true
+# Callback URL: https://chores.example.org/api/auth/callback
+# Pass the client secret as GC_AUTH_OIDC_CLIENT_SECRET, never in this file.
+# Restart the container after changing sign-in settings.

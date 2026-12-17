@@ -1,0 +1,4 @@
+0 2 * * * /home/priya/bin/backup.sh >> /var/log/backup.log 2>&1
+30 2 * * 0 /home/priya/bin/prune.sh
+*/5 * * * * /home/priya/bin/watch-the-watchman.sh
+15 4 1 * * /home/priya/bin/rotate-keys.sh > /dev/null 2>&1

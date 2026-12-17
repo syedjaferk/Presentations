@@ -1,0 +1,22 @@
+job_defaults:
+  timeout: '10m'
+  retries: 1
+  pre_commands:
+    - echo "Starting $(date)"
+  post_commands:
+    - echo "Finished $(date)"
+jobs:
+  - name: 'Nightly backup'
+    cron: '0 2 * * *'
+    timeout: '30m'
+    commands:
+      - /home/priya/bin/backup.sh
+  # Moved from 02:30: it was skipped while the 02:00 backup was still running
+  - name: 'Prune old logs'
+    cron: '0 6 * * 0'
+    commands:
+      - find /var/log/app -name '*.log' -mtime +30 -delete
+  - name: 'Clear the cache'
+    disable_cron: true
+    commands:
+      - /home/priya/bin/clear-cache.sh

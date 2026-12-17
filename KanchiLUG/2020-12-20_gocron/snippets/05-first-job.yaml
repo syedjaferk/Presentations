@@ -1,0 +1,12 @@
+# ./config/config.yaml
+time_zone: 'Asia/Kolkata'
+jobs:
+  - name: 'Nightly backup'
+    cron: '0 2 * * *'
+    timeout: '30m'
+    retries: 2
+    envs:
+      - key: RCLONE_REMOTE
+        value: 'vault'
+    commands:
+      - rclone sync /srv/data ${RCLONE_REMOTE}:data --backup-dir "${RCLONE_REMOTE}:old/$(date +%F)"

@@ -1,0 +1,2 @@
+# Add to a job: remaining steps run, the run is still marked failed
+disable_fail_fast: true

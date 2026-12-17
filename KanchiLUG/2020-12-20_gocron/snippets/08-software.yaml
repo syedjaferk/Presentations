@@ -1,0 +1,3 @@
+software:
+  - name: 'rclone'
+  - name: 'rsync'
